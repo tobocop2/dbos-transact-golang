@@ -4965,6 +4965,11 @@ func WithSleepSuspend() SleepOption {
 	}
 }
 
+// sleepWakeMs is the wake time of a sleep with the given deadline, as the whole milliseconds that the step records.
+func sleepWakeMs(deadline time.Time) int64 {
+	return deadline.UnixMilli()
+}
+
 func (c *dbosContext) Sleep(_ Context, duration time.Duration, opts ...SleepOption) (time.Duration, error) {
 	var options sleepOptions
 	for _, opt := range opts {
@@ -4984,7 +4989,7 @@ func (c *dbosContext) Sleep(_ Context, duration time.Duration, opts ...SleepOpti
 	// recorded deadline is returned, so only the remaining duration is slept.
 	deadline := time.Now().Add(duration)
 	deadlineMs, err := runAsTxn(c, func(ctx context.Context, tx Tx) (int64, error) {
-		return deadline.UnixMilli(), nil
+		return sleepWakeMs(deadline), nil
 	}, WithStepName("DBOS.sleep"), withCompletedAt(deadline))
 	if err != nil {
 		return 0, err
