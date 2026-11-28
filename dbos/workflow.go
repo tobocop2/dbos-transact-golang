@@ -4966,8 +4966,9 @@ func WithSleepSuspend() SleepOption {
 }
 
 // sleepWakeMs is the wake time of a sleep with the given deadline, as the whole milliseconds that the step records.
+// It rounds up, so a sleep never ends before its deadline, like time.Sleep.
 func sleepWakeMs(deadline time.Time) int64 {
-	return deadline.UnixMilli()
+	return deadline.Add(time.Millisecond - 1).UnixMilli()
 }
 
 func (c *dbosContext) Sleep(_ Context, duration time.Duration, opts ...SleepOption) (time.Duration, error) {
