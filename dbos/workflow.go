@@ -4965,9 +4965,11 @@ func WithSleepSuspend() SleepOption {
 	}
 }
 
-// ceilUnixMilli returns t as whole milliseconds since the Unix epoch.
+// ceilUnixMilli returns t as whole milliseconds since the Unix epoch, rounded up.
+// A wait that runs until the recorded time then never ends before t, like time.Sleep.
+// The value stays whole milliseconds, so other DBOS SDKs read it unchanged.
 func ceilUnixMilli(t time.Time) int64 {
-	return t.UnixMilli()
+	return t.Add(time.Millisecond - 1).UnixMilli()
 }
 
 func (c *dbosContext) Sleep(_ Context, duration time.Duration, opts ...SleepOption) (time.Duration, error) {
