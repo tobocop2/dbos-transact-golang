@@ -251,7 +251,7 @@ func debounce[R any, P any](c *dbosContext, params debouncerParams, key string, 
 			WorkflowName:    params.workflowName,
 			QueueName:       queueName,
 			DeduplicationID: deduplicationID,
-			DelayUntil:      time.Now().Add(delay),
+			DelayUntil:      time.UnixMilli(ceilUnixMilli(time.Now().Add(delay))),
 			Input:           encodedInput,
 			Serialization:   serialization,
 		}
@@ -285,7 +285,7 @@ func debounce[R any, P any](c *dbosContext, params debouncerParams, key string, 
 		delayDuration := delay
 		var deadline time.Time
 		if params.timeout > 0 {
-			deadline = time.Now().Add(params.timeout)
+			deadline = time.UnixMilli(ceilUnixMilli(time.Now().Add(params.timeout)))
 			if delayDuration > params.timeout {
 				delayDuration = params.timeout
 			}
