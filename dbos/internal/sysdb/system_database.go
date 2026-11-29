@@ -1522,7 +1522,8 @@ func (s *SysDB) InsertWorkflowStatus(ctx context.Context, input InsertWorkflowSt
 
 	var timeoutMs *int64 = nil
 	if input.Status.Timeout > 0 {
-		millis := input.Status.Timeout.Round(time.Millisecond).Milliseconds()
+		// Round up: the deadline set at dequeue is the start time plus this value. For a positive d, -(-d).Truncate(unit) is d rounded up.
+		millis := (-(-input.Status.Timeout).Truncate(time.Millisecond)).Milliseconds()
 		timeoutMs = &millis
 	}
 
@@ -3089,7 +3090,7 @@ func (s *SysDB) ForkWorkflows(ctx context.Context, input ForkWorkflowsDBInput) (
 	// Compute the timeout. Deadline is set on dequeue
 	var timeoutMs *int64
 	if input.Timeout > 0 {
-		millis := input.Timeout.Round(time.Millisecond).Milliseconds()
+		millis := (-(-input.Timeout).Truncate(time.Millisecond)).Milliseconds()
 		timeoutMs = &millis
 		insertColumns = append(insertColumns, "workflow_timeout_ms")
 	}
@@ -6323,6 +6324,7 @@ func (s *SysDB) dequeueWorkflows(ctx context.Context, input DequeueWorkflowsInpu
 	}
 	claimClause += andKey(key, &claimArgs)
 	nowMs := s.dialect.NowMsSQL()
+	// The start time is whole milliseconds and can be up to 1 ms before the real time: the deadline adds 1 ms so it is never early.
 	deadlineStart := nowMs
 	if s.sharded {
 		// Citus refuses a non-IMMUTABLE function inside CASE in a distributed UPDATE: bind the start time.
@@ -6341,7 +6343,7 @@ func (s *SysDB) dequeueWorkflows(ctx context.Context, input DequeueWorkflowsInpu
 		    recovery_attempts = recovery_attempts + 1,
 		    workflow_deadline_epoch_ms = CASE
 		        WHEN workflow_timeout_ms IS NOT NULL AND workflow_deadline_epoch_ms IS NULL
-		        THEN `+deadlineStart+` + workflow_timeout_ms
+		        THEN `+deadlineStart+` + 1 + workflow_timeout_ms
 		        ELSE workflow_deadline_epoch_ms
 		    END`+claimSet+`
 		WHERE `+dialectAnyClause(s.dialect, "workflow_uuid", 5)+` AND status = $6`+claimClause+`
