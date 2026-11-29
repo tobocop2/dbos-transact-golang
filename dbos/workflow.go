@@ -4989,9 +4989,9 @@ func (c *dbosContext) Sleep(_ Context, duration time.Duration, opts ...SleepOpti
 	}
 	// Checkpoint the wakeup time as a "DBOS.sleep" step; on re-execution the
 	// recorded deadline is returned, so only the remaining duration is slept.
-	deadline := time.Now().Add(duration)
+	deadline := time.UnixMilli(ceilUnixMilli(time.Now().Add(duration)))
 	deadlineMs, err := runAsTxn(c, func(ctx context.Context, tx Tx) (int64, error) {
-		return ceilUnixMilli(deadline), nil
+		return deadline.UnixMilli(), nil
 	}, WithStepName("DBOS.sleep"), withCompletedAt(deadline))
 	if err != nil {
 		return 0, err

@@ -49,6 +49,44 @@ func shortestSleep(ctx Context, asked time.Duration) (time.Duration, error) {
 	return shortest, nil
 }
 
+// recordedDeadlineMs returns the deadline that a "DBOS.sleep" step stored as its output.
+func recordedDeadlineMs(t *testing.T, step StepInfo) int64 {
+	t.Helper()
+	switch v := step.Output.(type) {
+	case int64:
+		return v
+	case int:
+		return int64(v)
+	case float64:
+		return int64(v)
+	case string:
+		parsed, parseErr := strconv.ParseInt(v, 10, 64)
+		require.NoError(t, parseErr, "step %d output %q is not whole milliseconds", step.StepID, v)
+		return parsed
+	default:
+		require.Failf(t, "unexpected step output", "step %d output is %T", step.StepID, step.Output)
+		return 0
+	}
+}
+
+// requireSleepCompletionIsDeadline checks that each "DBOS.sleep" step of a workflow records the same time
+// as its deadline and as its completion. The two are the same wake time, so they must not differ by 1 ms.
+func requireSleepCompletionIsDeadline(t *testing.T, ctx Context, workflowID string, want int) {
+	t.Helper()
+	steps, err := GetWorkflowSteps(ctx, workflowID)
+	require.NoError(t, err)
+	checked := 0
+	for _, step := range steps {
+		if step.StepName != "DBOS.sleep" {
+			continue
+		}
+		assert.Equal(t, recordedDeadlineMs(t, step), step.CompletedAt.UnixMilli(),
+			"step %d recorded a completion time that is not its deadline", step.StepID)
+		checked++
+	}
+	assert.Equal(t, want, checked, "the number of recorded sleeps")
+}
+
 // requireRecordedDeadlinesRoundedUp checks the deadlines that a workflow recorded in its "DBOS.sleep" steps.
 // The step starts before it reads the clock, and the deadline is the clock plus the timeout.
 // A deadline that is rounded up is therefore later than the step start plus the timeout, by at least 1 ms
@@ -62,21 +100,7 @@ func requireRecordedDeadlinesRoundedUp(t *testing.T, ctx Context, workflowID str
 		if step.StepName != "DBOS.sleep" {
 			continue
 		}
-		var deadlineMs int64
-		switch v := step.Output.(type) {
-		case int64:
-			deadlineMs = v
-		case int:
-			deadlineMs = int64(v)
-		case float64:
-			deadlineMs = int64(v)
-		case string:
-			parsed, parseErr := strconv.ParseInt(v, 10, 64)
-			require.NoError(t, parseErr, "step %d output %q is not whole milliseconds", step.StepID, v)
-			deadlineMs = parsed
-		default:
-			require.Failf(t, "unexpected step output", "step %d output is %T", step.StepID, step.Output)
-		}
+		deadlineMs := recordedDeadlineMs(t, step)
 		assert.Greater(t, deadlineMs, step.StartedAt.UnixMilli()+asked.Milliseconds(),
 			"step %d recorded a deadline that is not after its start plus the timeout", step.StepID)
 		checked++
@@ -127,6 +151,14 @@ func TestWaitsNeverEndBeforeTheTimeAsked(t *testing.T) {
 		shortest, err := handle.GetResult()
 		require.NoError(t, err)
 		assert.GreaterOrEqual(t, shortest, time.Duration(0), "a sleep waits at least the time asked, like time.Sleep")
+	})
+
+	t.Run("SleepCompletionIsDeadline", func(t *testing.T) {
+		handle, err := RunWorkflow(dbosCtx, sleepWorkflow, "")
+		require.NoError(t, err)
+		_, err = handle.GetResult()
+		require.NoError(t, err)
+		requireSleepCompletionIsDeadline(t, dbosCtx, handle.GetWorkflowID(), waits)
 	})
 
 	t.Run("RecvTimeout", func(t *testing.T) {
