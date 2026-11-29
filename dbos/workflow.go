@@ -1482,7 +1482,7 @@ func (c *dbosContext) RunWorkflow(_ Context, fn WorkflowFunc, input any, opts ..
 
 	var delayUntil time.Time
 	if params.DelayDuration > 0 {
-		delayUntil = time.Now().Add(params.DelayDuration)
+		delayUntil = time.UnixMilli(ceilUnixMilli(time.Now().Add(params.DelayDuration)))
 	}
 
 	// Compute the timeout based on the context deadline, if any
@@ -1497,6 +1497,10 @@ func (c *dbosContext) RunWorkflow(_ Context, fn WorkflowFunc, input any, opts ..
 		if timeout < 0 {
 			timeout = 1 * time.Millisecond
 		}
+	}
+	// The stored deadline is whole milliseconds rounded up. A parent's deadline is stored the same way, so round before comparing.
+	if !deadline.IsZero() {
+		deadline = time.UnixMilli(ceilUnixMilli(deadline))
 	}
 	// When enqueuing or delaying, we do not set a deadline. It'll be computed with the timeout during dequeue.
 	// However, we set the deadline if the workflow is a children that inherits its parent's.
@@ -1784,7 +1788,7 @@ func (c *dbosContext) executeWorkflow(fn WorkflowFunc, input any, exec workflowE
 	// If the workflow has a timeout but no deadline, compute the deadline from the timeout.
 	// Else use the durable deadline.
 	if exec.timeout > 0 && exec.deadline.IsZero() {
-		wfState.deadline = time.Now().Add(exec.timeout)
+		wfState.deadline = time.UnixMilli(ceilUnixMilli(time.Now().Add(exec.timeout)))
 	} else if !exec.deadline.IsZero() {
 		wfState.deadline = exec.deadline
 	}
@@ -2445,7 +2449,7 @@ func (c *dbosContext) Enqueue(_ Client, queueName, workflowName string, input an
 	var delayUntil time.Time
 	if params.delayDuration > 0 || params.isDebounced {
 		wfStatus = WorkflowStatusDelayed
-		delayUntil = time.Now().Add(params.delayDuration)
+		delayUntil = time.UnixMilli(ceilUnixMilli(time.Now().Add(params.delayDuration)))
 	} else {
 		wfStatus = WorkflowStatusEnqueued
 	}
@@ -5522,9 +5526,9 @@ func resolveDelayUntil(opts []SetWorkflowDelayOption) (time.Time, error) {
 		return time.Time{}, models.NewInvalidOptionError("must specify either WithDelayDuration or WithDelayUntil")
 	}
 	if hasDelay {
-		return time.Now().Add(params.delay), nil
+		return time.UnixMilli(ceilUnixMilli(time.Now().Add(params.delay))), nil
 	}
-	return params.delayUntil, nil
+	return time.UnixMilli(ceilUnixMilli(params.delayUntil)), nil
 }
 
 func (c *dbosContext) SetWorkflowDelay(_ Client, workflowID string, opts ...SetWorkflowDelayOption) error {
