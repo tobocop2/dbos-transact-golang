@@ -3978,7 +3978,8 @@ func (s *SysDB) rewindWorkflowTx(ctx context.Context, tx Tx, key, workflowID str
 		// messages and created_at_epoch_ms stay, so the replay takes them oldest first
 		// by millisecond. Messages created in the same millisecond have no defined order.
 		unreadQuery := s.RenderSQL(`UPDATE %snotifications
-			SET consumed = false, consumed_by_function_id = NULL
+			SET consumed = false, consumed_by_function_id = NULL,
+			    created_at_epoch_ms = created_at_epoch_ms - 1000 * consumed_by_function_id
 			WHERE destination_uuid = $1 AND consumed_by_function_id >= $2`+eventsKey, schemaPrefix)
 		if _, err := tx.Exec(ctx, unreadQuery, stepArgs...); err != nil {
 			return fmt.Errorf("failed to restore consumed notifications for workflow %s: %w", workflowID, err)
