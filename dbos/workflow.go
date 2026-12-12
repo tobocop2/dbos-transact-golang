@@ -6311,7 +6311,6 @@ func (c *dbosContext) RewindWorkflow(_ Client, workflowID string, opts ...Rewind
 		ApplicationVersion: params.ApplicationVersion,
 		QueueName:          params.QueueName,
 		QueuePartitionKey:  params.QueuePartitionKey,
-		KeepMessages:       params.KeepMessages,
 	}
 	dataSources := c.registeredDataSources()
 	for _, d := range params.DataSources {
