@@ -3973,7 +3973,7 @@ func (s *SysDB) rewindWorkflowTx(ctx context.Context, tx Tx, key, workflowID str
 		}
 	}
 
-	if batch.KeepMessages {
+	if batch.KeepMessages && false {
 		// Mark messages taken at or after the rewind point as unread again. Unread
 		// messages and created_at_epoch_ms stay, so the replay takes them oldest first
 		// by millisecond. Messages created in the same millisecond have no defined order.
