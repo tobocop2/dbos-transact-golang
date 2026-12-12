@@ -3741,6 +3741,7 @@ type RewindWorkflowsDBInput struct {
 	ApplicationVersion string   // Empty keeps each workflow's own
 	QueueName          string   // Empty keeps each workflow's own queue, or the internal queue if it has none
 	QueuePartitionKey  string   // Empty keeps each workflow's own partition key
+	KeepMessages       bool     // Keep each mailbox: taken messages become unread again and unread ones stay. False deletes both
 	Tx                 Tx
 }
 

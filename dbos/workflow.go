@@ -6273,6 +6273,17 @@ func WithRewindStartStep(startStep uint) RewindWorkflowOption {
 	}
 }
 
+// WithRewindKeepMessages keeps the workflow's messages across the rewind. A message that a
+// dropped step took becomes unread again, and a message that was unread stays unread, so
+// the replay receives each of them once, oldest first by the millisecond they were sent.
+// Messages sent in the same millisecond have no defined order. A message taken below the
+// cut stays taken. Without this option the rewind deletes both kinds.
+func WithRewindKeepMessages() RewindWorkflowOption {
+	return func(o *models.RewindWorkflowInput) {
+		o.KeepMessages = true
+	}
+}
+
 func (c *dbosContext) RewindWorkflow(_ Client, workflowID string, opts ...RewindWorkflowOption) (WorkflowHandle[any], error) {
 	if host, client := c.boundWorkflow(); host != nil {
 		return c.clientHandleStep(host, "rewindWorkflow", func() (WorkflowHandle[any], error) {
@@ -6300,6 +6311,7 @@ func (c *dbosContext) RewindWorkflow(_ Client, workflowID string, opts ...Rewind
 		ApplicationVersion: params.ApplicationVersion,
 		QueueName:          params.QueueName,
 		QueuePartitionKey:  params.QueuePartitionKey,
+		KeepMessages:       params.KeepMessages,
 	}
 	dataSources := c.registeredDataSources()
 	for _, d := range params.DataSources {
