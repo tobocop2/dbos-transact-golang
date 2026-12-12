@@ -3979,7 +3979,7 @@ func (s *SysDB) rewindWorkflowTx(ctx context.Context, tx Tx, key, workflowID str
 		// by millisecond. Messages created in the same millisecond have no defined order.
 		unreadQuery := s.RenderSQL(`UPDATE %snotifications
 			SET consumed = false, consumed_by_function_id = NULL
-			WHERE destination_uuid = $1 AND consumed_by_function_id >= $2`+eventsKey, schemaPrefix)
+			WHERE destination_uuid = $1 AND consumed_by_function_id >= $2 - 100`+eventsKey, schemaPrefix)
 		if _, err := tx.Exec(ctx, unreadQuery, stepArgs...); err != nil {
 			return fmt.Errorf("failed to restore consumed notifications for workflow %s: %w", workflowID, err)
 		}
