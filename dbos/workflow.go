@@ -6404,6 +6404,10 @@ func (c *dbosContext) deleteDataSourceCheckpoints(ctx context.Context, dataSourc
 //     ones rather than taking delivery a second time.
 //   - Every unconsumed message is deleted too, including one sent before the rewind.
 //     Send only once the rewind has returned for the replay to receive it.
+//     With WithRewindKeepMessages, neither kind is deleted: a message a dropped Recv took
+//     becomes unread again, and an unread message stays, so the replay receives each of
+//     them once, oldest first by the millisecond they were sent. Messages sent in the same
+//     millisecond have no defined order. A message taken below the cut stays taken.
 //   - Checkpoints held in data sources are dropped along with the steps that wrote them,
 //     so the replay re-runs those transactions. A Context created with NewContext knows
 //     the data sources registered on it with NewDataSource; a Client must list them with
@@ -6420,6 +6424,7 @@ func (c *dbosContext) deleteDataSourceCheckpoints(ctx context.Context, dataSourc
 //   - WithRewindQueue: re-enqueue on a named queue instead of the workflow's own.
 //   - WithRewindQueuePartitionKey: re-enqueue onto a partition of that queue.
 //   - WithRewindDataSources: data sources whose checkpoints to drop, for a Client.
+//   - WithRewindKeepMessages: keep the mailbox instead of emptying it.
 //
 // Example:
 //
