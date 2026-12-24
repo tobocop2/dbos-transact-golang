@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
 	"github.com/google/uuid"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 )
 
 // Debouncer coalesces repeated invocations of a workflow. Each Debounce call

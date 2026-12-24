@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgerrcode"
@@ -164,7 +164,7 @@ func TestBrokenSchedulesDoNotStopHealthyOnes(t *testing.T) {
 	// "stale" has a context that can't be decoded; written directly, as the API encodes it.
 	require.NoError(t, db.CreateSchedule(c, sysdb.CreateScheduleDBInput{
 		ScheduleID: uuid.NewString(), ScheduleName: "stale", Schedule: "* * * * * *", Context: "{", Status: ScheduleStatusActive,
-		WorkflowName: "github.com/dbos-inc/dbos-transact-golang/dbos.testWorkflowForSchedule",
+		WorkflowName: "github.com/tobocop2/dbos-transact-golang/dbos.testWorkflowForSchedule",
 	}))
 	require.NoError(t, ApplySchedules(dbosCtx, []ScheduleSpec{
 		{ScheduleName: "healthy", Workflow: testWorkflowForSchedule, Schedule: "* * * * * *"},

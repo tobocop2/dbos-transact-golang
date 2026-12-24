@@ -22,8 +22,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 )
 
 const EnterpriseModule = "go.dbos.dev/dbos-enterprise-go"
@@ -315,7 +315,7 @@ func registeredExternalStorageFactory() ExternalStorageFactory {
 // enterpriseUnavailableError says what needed the commercial module, and how to add it.
 func enterpriseUnavailableError(feature string) error {
 	return models.NewInitializationError(fmt.Sprintf(
-		"%s requires %s at the same minor version as github.com/dbos-inc/dbos-transact-golang (%s). "+
+		"%s requires %s at the same minor version as github.com/tobocop2/dbos-transact-golang (%s). "+
 			"Add `import _ %q` to your program and run `go get %s`",
 		feature, EnterpriseModule, getDBOSVersion(), EnterpriseModule, EnterpriseModule))
 }

@@ -5,7 +5,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
 )
 
 // Kafka consumers: the commercial module's integration, started at launch when a consumer is registered.

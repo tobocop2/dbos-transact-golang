@@ -16,7 +16,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
 	sqlitelib "modernc.org/sqlite"
 )
 

@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
 	"github.com/google/uuid"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 )
 
 const _DEFAULT_MAX_POLLING_INTERVAL = 120 * time.Second

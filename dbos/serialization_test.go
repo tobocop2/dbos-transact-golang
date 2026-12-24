@@ -20,8 +20,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -3648,7 +3648,7 @@ func TestTheSDKsGobRegistrations(t *testing.T) {
 		{`gob.Register(&PortableWorkflowError{})`, "*dbos.PortableWorkflowError", &PortableWorkflowError{}},
 		{`gob.RegisterName("*dbos.ConductorRequestError", &ConductorRequestError{})`, "*dbos.ConductorRequestError", &ConductorRequestError{}},
 		{`gob.Register(time.Time{})`, "time.Time", time.Time{}},
-		{`gob.Register(ScheduledWorkflowInput{})`, "github.com/dbos-inc/dbos-transact-golang/dbos/internal/models.ScheduledWorkflowInput", ScheduledWorkflowInput{}},
+		{`gob.RegisterName("github.com/dbos-inc/dbos-transact-golang/dbos/internal/models.ScheduledWorkflowInput", ScheduledWorkflowInput{})`, "github.com/dbos-inc/dbos-transact-golang/dbos/internal/models.ScheduledWorkflowInput", ScheduledWorkflowInput{}},
 		{`gob.Register(&sysdb.DebounceResult{})`, "*sysdb.DebounceResult", &sysdb.DebounceResult{}},
 		{`gob.RegisterName("*dbos.plainError", &plainError{})`, "*dbos.plainError", &plainError{}},
 		{`gob.RegisterName("dbos.jsonRecord", jsonRecord{})`, "dbos.jsonRecord", jsonRecord{}},

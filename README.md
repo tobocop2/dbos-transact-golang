@@ -1,3 +1,6 @@
+This is a fork of [dbos-inc/dbos-transact-golang](https://github.com/dbos-inc/dbos-transact-golang) for [beehest](https://github.com/tobocop2/beehest), with one change: [upstream pull request 579](https://github.com/dbos-inc/dbos-transact-golang/pull/579).
+If you do not build beehest, use the upstream module, `github.com/dbos-inc/dbos-transact-golang`.
+
 <div align="center">
 
 [![Go Reference](https://pkg.go.dev/badge/github.com/dbos-inc/dbos-transact-golang.svg)](https://pkg.go.dev/github.com/dbos-inc/dbos-transact-golang)

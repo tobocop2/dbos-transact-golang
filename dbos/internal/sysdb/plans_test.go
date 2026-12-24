@@ -13,8 +13,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
 	_ "modernc.org/sqlite"
 )
 

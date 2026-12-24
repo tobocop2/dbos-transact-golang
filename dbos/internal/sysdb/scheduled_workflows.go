@@ -8,7 +8,7 @@ import (
 	"slices"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
 )
 
 // ScheduleFireBatchSize is the most scheduled runs one batch enqueues.

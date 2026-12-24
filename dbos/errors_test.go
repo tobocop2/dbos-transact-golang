@@ -7,9 +7,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
 )
 
 func TestErrUnexpectedWorkflowSentinel(t *testing.T) {

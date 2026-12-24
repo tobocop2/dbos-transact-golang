@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	_ "github.com/dbos-inc/dbos-transact-golang/dbos/driver/sqlite"
+	_ "github.com/tobocop2/dbos-transact-golang/dbos/driver/sqlite"
 )
 
 func main() {

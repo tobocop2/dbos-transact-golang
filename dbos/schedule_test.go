@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 
 	"github.com/robfig/cron/v3"
 	"github.com/stretchr/testify/require"
@@ -35,13 +35,13 @@ func TestScheduleCRUD(t *testing.T) {
 	armed := trackArmed(dbosCtx)
 	require.NoError(t, dbosCtx.Launch())
 
-	const workflowFQN = "github.com/dbos-inc/dbos-transact-golang/dbos.testWorkflowForSchedule"
+	const workflowFQN = "github.com/tobocop2/dbos-transact-golang/dbos.testWorkflowForSchedule"
 
 	t.Run("CreateDelete", func(t *testing.T) {
 		scheduledInputCapture = sync.Map{}
 		const name = "create-delete-schedule"
 		const ctxValue = "test-context"
-		capturingFQN := "github.com/dbos-inc/dbos-transact-golang/dbos.testCapturingScheduledWorkflow"
+		capturingFQN := "github.com/tobocop2/dbos-transact-golang/dbos.testCapturingScheduledWorkflow"
 		err := CreateSchedule(dbosCtx, ScheduleSpec{
 			ScheduleName: name,
 			Schedule:     "*/1 * * * * *",
@@ -1006,7 +1006,7 @@ func TestAutomaticBackfillOnRestart(t *testing.T) {
 	require.NoError(t, dbosCtx.Launch())
 
 	const scheduleName = "test-backfill-restart"
-	const wfFQN = "github.com/dbos-inc/dbos-transact-golang/dbos.testWorkflowForBackfillRestart"
+	const wfFQN = "github.com/tobocop2/dbos-transact-golang/dbos.testWorkflowForBackfillRestart"
 
 	err := CreateSchedule(dbosCtx, ScheduleSpec{
 		ScheduleName:      scheduleName,

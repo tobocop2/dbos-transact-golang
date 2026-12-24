@@ -5,7 +5,7 @@ package sqlite
 import (
 	"errors"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 	sqlitelib "modernc.org/sqlite"
 )
 

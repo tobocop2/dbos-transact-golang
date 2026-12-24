@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/stretchr/testify/assert"
@@ -2454,7 +2454,7 @@ func TestClientSchedules(t *testing.T) {
 	require.NoError(t, err)
 	t.Cleanup(func() { c.Shutdown(c, 30*time.Second) })
 
-	const workflowFQN = "github.com/dbos-inc/dbos-transact-golang/dbos.testWorkflowForSchedule"
+	const workflowFQN = "github.com/tobocop2/dbos-transact-golang/dbos.testWorkflowForSchedule"
 
 	t.Run("CreateGetListPauseResumeDelete", func(t *testing.T) {
 		const name = "client-schedule-lifecycle"
@@ -3117,7 +3117,7 @@ func TestClientTriggerScheduleTyped(t *testing.T) {
 	require.NoError(t, err)
 	t.Cleanup(func() { c.Shutdown(c, 30*time.Second) })
 
-	const workflowFQN = "github.com/dbos-inc/dbos-transact-golang/dbos.testWorkflowForSchedule"
+	const workflowFQN = "github.com/tobocop2/dbos-transact-golang/dbos.testWorkflowForSchedule"
 	const name = "client-trigger-typed"
 	require.NoError(t, c.CreateSchedule(c, ScheduleSpec{
 		ScheduleName: name,

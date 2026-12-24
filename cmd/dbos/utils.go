@@ -10,9 +10,9 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos"
 	"github.com/jackc/pgx/v5"
 	"github.com/spf13/viper"
+	"github.com/tobocop2/dbos-transact-golang/dbos"
 )
 
 // maskPassword replaces the password in a database URL with asterisks

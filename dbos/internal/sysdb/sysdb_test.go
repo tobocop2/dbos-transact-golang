@@ -16,11 +16,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
 	"github.com/jackc/pgerrcode"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
 )
 
 func TestNotificationLoopCompletionDoesNotRequireShutdownWaiter(t *testing.T) {

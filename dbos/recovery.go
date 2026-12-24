@@ -3,8 +3,8 @@ package dbos
 import (
 	"errors"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 )
 
 // recoverPendingWorkflows re-enqueues pending workflows owned by the specified executors on this application version and returns handles to them.

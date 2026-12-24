@@ -21,8 +21,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/models"
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/models"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -46,7 +46,7 @@ type Config struct {
 	// same form) and sqlite URLs (sqlite:/path/to.db, sqlite:relative.db, or
 	// sqlite::memory:). Exactly one of DatabaseURL, SystemDBPool, or SQLiteSystemDB must be set.
 	// SQLite URLs additionally require importing the driver package:
-	// import _ "github.com/dbos-inc/dbos-transact-golang/dbos/driver/sqlite"
+	// import _ "github.com/tobocop2/dbos-transact-golang/dbos/driver/sqlite"
 	DatabaseURL                    string
 	SystemDBPool                   *pgxpool.Pool   // SystemDBPool is a custom pg/CRDB pool. Optional; takes precedence over DatabaseURL. Mutually exclusive with SQLiteSystemDB.
 	SQLiteSystemDB                 *sql.DB         // SQLiteSystemDB is a custom sqlite handle. Optional; takes precedence over DatabaseURL. Mutually exclusive with SystemDBPool. Requires importing dbos/driver/sqlite.
@@ -906,7 +906,7 @@ type ClientConfig struct {
 	// DSN, or a sqlite URL (sqlite:/path/to.db, sqlite:relative.db, or sqlite::memory:).
 	// Exactly one of DatabaseURL, SystemDBPool, or SQLiteSystemDB must be set.
 	// SQLite URLs additionally require importing the driver package:
-	// import _ "github.com/dbos-inc/dbos-transact-golang/dbos/driver/sqlite"
+	// import _ "github.com/tobocop2/dbos-transact-golang/dbos/driver/sqlite"
 	DatabaseURL                    string
 	AppName                        string          // The application this client acts on behalf of. Leave empty to list all workflows, but beware that writing will serve all applications.
 	SystemDBPool                   *pgxpool.Pool   // SystemDBPool is a custom pg/CRDB pool. Optional; takes precedence over DatabaseURL. Mutually exclusive with SQLiteSystemDB.
@@ -1308,12 +1308,12 @@ func computeApplicationVersion(appName string) string {
 func getDBOSVersion() string {
 	if info, ok := debug.ReadBuildInfo(); ok {
 		for _, dep := range info.Deps {
-			if dep.Path == "github.com/dbos-inc/dbos-transact-golang" {
+			if dep.Path == "github.com/tobocop2/dbos-transact-golang" {
 				return dep.Version
 			}
 		}
 		// If running as main module, return main module version
-		if info.Main.Path == "github.com/dbos-inc/dbos-transact-golang" {
+		if info.Main.Path == "github.com/tobocop2/dbos-transact-golang" {
 			return info.Main.Version
 		}
 	}

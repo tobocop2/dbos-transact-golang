@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/integration/internal/mocks"
+	"github.com/tobocop2/dbos-transact-golang/integration/internal/mocks"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos"
 	"github.com/stretchr/testify/mock"
+	"github.com/tobocop2/dbos-transact-golang/dbos"
 	"go.uber.org/goleak"
 )
 

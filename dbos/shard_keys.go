@@ -26,7 +26,7 @@ package dbos
 import (
 	"errors"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 )
 
 func (c *dbosContext) BindShardKeys(_ Client, keys map[string]string) Client {

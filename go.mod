@@ -1,4 +1,4 @@
-module github.com/dbos-inc/dbos-transact-golang
+module github.com/tobocop2/dbos-transact-golang
 
 go 1.26.0
 

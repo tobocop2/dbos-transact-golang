@@ -12,7 +12,7 @@ import (
 	"reflect"
 	"time"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos/internal/sysdb"
+	"github.com/tobocop2/dbos-transact-golang/dbos/internal/sysdb"
 )
 
 const (
@@ -532,7 +532,8 @@ func init() {
 	gob.Register(time.Time{})
 	// Register the scheduled workflow input so gob-serialized schedule firings
 	// round-trip without users having to register it themselves.
-	gob.Register(ScheduledWorkflowInput{})
+	// The name is stored data, so it keeps the path that the module had before this fork changed it.
+	gob.RegisterName("github.com/dbos-inc/dbos-transact-golang/dbos/internal/models.ScheduledWorkflowInput", ScheduledWorkflowInput{})
 	// Register the bounce step's checkpointed output: it is an internal type users
 	// cannot register, and Debounce inside a workflow records it as a step result.
 	gob.Register(&sysdb.DebounceResult{})

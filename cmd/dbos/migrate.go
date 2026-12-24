@@ -11,8 +11,8 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/dbos-inc/dbos-transact-golang/dbos"
 	"github.com/spf13/cobra"
+	"github.com/tobocop2/dbos-transact-golang/dbos"
 )
 
 var migrateCmd = &cobra.Command{
